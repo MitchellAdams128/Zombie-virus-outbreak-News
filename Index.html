@@ -1,0 +1,327 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>🧟‍♀️ Outbreak News Network</title>
+  <meta name="description" content="Live special report: zombie outbreak alerts, guidance, and rolling updates." />
+  <meta name="theme-color" content="#a50000" />
+  <meta property="og:title" content="Outbreak News Network – LIVE" />
+  <meta property="og:description" content="Breaking coverage of the unfolding zombie outbreak. Stay informed. Stay safe." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --panel: #111318;
+      --ink: #e7e8ea;
+      --muted: #a9b1ba;
+      --accent: #ff2a2a;
+      --accent-2: #ff8a00;
+      --ok: #1dd1a1;
+      --warn: #feca57;
+      --danger: #ee5253;
+      --grid: rgba(255,42,42,.07);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 600px at 20% -10%, rgba(255,42,42,.07), transparent 60%),
+      linear-gradient(180deg, #0b0c10 0%, #07080c 100%);
+      color:var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    a{color:#9ad0ff}
+    .wrap{max-width:1200px;margin:0 auto;padding:16px 18px 56px}/* Header */
+header{
+  display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center;
+  padding:14px 0; position:sticky; top:0; z-index:50;
+  background:linear-gradient(180deg, rgba(11,12,16,.98), rgba(11,12,16,.85));
+  backdrop-filter:saturate(120%) blur(6px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px}
+.brand .logo{width:36px; height:36px; display:grid; place-items:center; border-radius:10px;
+  background:conic-gradient(from 0deg, var(--accent), #7a0000);
+  box-shadow:0 0 0 3px rgba(255,42,42,.15), 0 6px 20px rgba(255,42,42,.25) inset;
+}
+.brand .logo svg{width:22px; height:22px; fill:#fff}
+.brand h1{font-size:20px; margin:0}
+.meta{display:flex; align-items:center; gap:14px; font-size:14px; color:var(--muted)}
+.badge{padding:4px 8px; border-radius:999px; font-weight:700; letter-spacing:.3px; font-size:12px}
+.live{background:linear-gradient(90deg, var(--accent), #7a0000); color:#fff; box-shadow:0 0 0 2px rgba(255,42,42,.25)}
+
+/* Ticker */
+.ticker{
+  margin-top:10px; border:1px solid rgba(255,255,255,.08); border-radius:12px;
+  background:linear-gradient(0deg, rgba(255,42,42,.06), rgba(255,42,42,.02));
+  overflow:hidden; position:relative;
+}
+.ticker::before{content:"BREAKING"; position:absolute; left:0; top:0; bottom:0; width:110px; display:grid; place-items:center;
+  font-weight:900; color:#fff; background:linear-gradient(180deg, #b10000, #700000); border-right:1px solid rgba(255,255,255,.1)}
+.ticker-track{display:flex; gap:36px; white-space:nowrap; padding-left:120px; animation:ticker 30s linear infinite}
+.ticker-item{padding:12px 0; color:#fff}
+@keyframes ticker{from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* Layout */
+.grid{display:grid; grid-template-columns: 2fr 1fr; gap:18px; margin-top:18px}
+@media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
+/* Cards */
+.card{background:var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:16px; overflow:hidden;
+  box-shadow: 0 12px 24px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.card h2{margin:0; padding:14px 16px; font-size:18px; border-bottom:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+}
+.card .content{padding:16px}
+.byline{color:var(--muted); font-size:14px; margin-top:-8px; margin-bottom:10px}
+
+/* Threat level */
+.threat{
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:12px 16px; border-top:1px dashed rgba(255,255,255,.08);
+  background:linear-gradient(90deg, rgba(255,42,42,.08), transparent 60%);
+}
+.pill{padding:6px 10px; border-radius:12px; font-size:12px; font-weight:700; letter-spacing:.3px; color:#121316}
+.lvl-green{background:var(--ok)}
+.lvl-yellow{background:var(--warn)}
+.lvl-red{background:var(--danger)}
+
+/* Sidebar */
+.stack{display:grid; gap:18px}
+.list{display:grid; gap:10px}
+.list li{display:flex; gap:10px}
+.dot{width:10px; height:10px; border-radius:50%; background:var(--accent); margin-top:7px}
+
+/* Footer */
+footer{margin-top:24px; color:var(--muted); font-size:13px; text-align:center}
+
+/* Buttons */
+.btns{display:flex; gap:10px; flex-wrap:wrap}
+button{appearance:none; border:none; padding:10px 12px; border-radius:12px; font-weight:700; cursor:pointer}
+.primary{background:var(--accent); color:#fff}
+.ghost{background:transparent; color:var(--ink); border:1px solid rgba(255,255,255,.15)}
+
+/* Map placeholder */
+.map{height:220px; background:
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/20px 20px,
+  linear-gradient(0deg, var(--grid) 1px, transparent 1px) 0 0/20px 20px,
+  radial-gradient(400px 180px at 80% 10%, rgba(255,42,42,.15), transparent 60%),
+  radial-gradient(300px 140px at 20% 80%, rgba(255,138,0,.12), transparent 50%),
+  #0e1016;
+  border-radius:12px; border:1px solid rgba(255,255,255,.06); position:relative; overflow:hidden
+}
+.ping{position:absolute; width:14px; height:14px; border-radius:50%; background:var(--accent);
+  box-shadow:0 0 0 0 rgba(255,42,42,.6); animation:ping 2s infinite; border:2px solid #fff}
+.ping:nth-child(1){left:22%; top:48%}
+.ping:nth-child(2){left:62%; top:36%}
+.ping:nth-child(3){left:78%; top:58%}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,42,42,.6)} 70%{box-shadow:0 0 0 16px rgba(255,42,42,0)} 100%{box-shadow:0 0 0 0 rgba(255,42,42,0)}}
+
+/* Visually hidden (for a11y live regions) */
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-label="Outbreak News Network">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" aria-label="biohazard"><path d="M12 10a2 2 0 1 1-.001 3.999A2 2 0 0 1 12 10zm6.364 4.95a5.5 5.5 0 0 1-2.488 1.48c.075.341.115.697.115 1.07 0 1.146-.337 2.215-.916 3.112a8.5 8.5 0 0 0 4.16-5.662c-.287-.003-.572-.018-.87-.05zM5.636 14.95a8.5 8.5 0 0 0 4.16 5.662A5.99 5.99 0 0 1 8.88 16.5c0-.373.04-.73.115-1.07a5.5 5.5 0 0 1-2.488-1.48c-.298.032-.583.047-.87.05zM16.5 8.88c.373 0 .73.04 1.07.115a5.5 5.5 0 0 1 1.48-2.488 8.5 8.5 0 0 0-5.662-4.16c.003.287.018.572.05.87a5.5 5.5 0 0 1 1.48 2.488c.34-.075.697-.115 1.07-.115zM7.5 8.88c.373 0 .73.04 1.07.115a5.5 5.5 0 0 1 1.48-2.488 8.5 8.5 0 0 0-5.662 4.16c.287.003.572.018.87.05a5.5 5.5 0 0 1 1.48-2.488c.34-.075.697-.115 1.07-.115z"/></svg>
+        </div>
+        <h1>Outbreak News Network</h1>
+      </div>
+      <div class="meta">
+        <span id="clock" aria-live="polite"></span>
+        <span class="badge live" aria-live="polite">LIVE</span>
+      </div>
+      <div class="ticker" role="region" aria-label="Breaking news ticker">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </header><main class="grid" role="main">
+  <!-- Main article -->
+  <article class="card" aria-labelledby="lead-title">
+    <h2 id="lead-title">Special Report: Officials Confirm Widespread Reanimation Events</h2>
+    <div class="content">
+      <p class="byline">By ONN Staff • <span id="datestamp"></span></p>
+      <p>
+        Government agencies have activated emergency protocols following multiple confirmed
+        reanimation incidents across several population centers. Citizens are urged to remain
+        indoors, secure all entry points, and avoid contact with infected individuals.
+      </p>
+      <p>
+        Public safety bulletins advise <strong>quiet movement</strong>, maintaining a <strong>low light
+        profile</strong>, and immediate reporting of suspicious behavior to local authorities.
+        Hospitals report surges in bite-related trauma; medical staff are operating under
+        crisis standards of care.
+      </p>
+      <div class="btns" style="margin-top:8px">
+        <button class="primary" id="btnAddUpdate">Post Live Update</button>
+        <button class="ghost" id="btnThreat">Cycle Threat Level</button>
+        <button class="ghost" id="btnSiren">Play Siren</button>
+      </div>
+    </div>
+    <div class="threat" aria-live="polite">
+      <strong>Threat Level:</strong>
+      <span class="pill lvl-yellow" id="threatTag">ELEVATED</span>
+      <span style="color:var(--muted)">Follow official guidance below.</span>
+    </div>
+  </article>
+
+  <!-- Sidebar guidance -->
+  <aside class="stack" aria-label="Guidance and situational awareness">
+    <section class="card">
+      <h2>Official Guidance</h2>
+      <div class="content">
+        <ul class="list" style="margin:0; padding-left:0; list-style:none">
+          <li><span class="dot" aria-hidden="true"></span><span>Stay indoors. Lock and barricade doors and windows.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Keep noise and lights to a minimum after dark.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Avoid close contact; bites and scratches are high risk.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Carry basic first aid; disinfect all wounds immediately.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Monitor official channels. Do not spread rumors.</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="map-title">
+      <h2 id="map-title">Outbreak Heat Map (illustrative)</h2>
+      <div class="content">
+        <div class="map" aria-hidden="true">
+          <div class="ping"></div>
+          <div class="ping"></div>
+          <div class="ping"></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Live updates -->
+  <section class="card" style="grid-column:1/-1" aria-labelledby="updates-title">
+    <h2 id="updates-title">Live Updates</h2>
+    <div class="content">
+      <div id="updates" class="list" style="margin:0; padding-left:0; list-style:none"></div>
+      <p class="byline">Updates appear newest first. This section saves in your browser.</p>
+    </div>
+  </section>
+
+  <!-- Regional briefs -->
+  <section class="card" style="grid-column:1/-1" aria-labelledby="regional-title">
+    <h2 id="regional-title">Regional Situation Briefs</h2>
+    <div class="content">
+      <details open>
+        <summary><strong>Metro Zone A</strong> — Curfew in effect, transit suspended</summary>
+        <p>Authorities report clusters near transit hubs. Shelter in place until all-clear.</p>
+      </details>
+      <details>
+        <summary><strong>Coastal Zone B</strong> — Evacuation corridors under escort</summary>
+        <p>Limited evacuations along Highway 7. Expect intermittent closures. Keep fuel reserves.</p>
+      </details>
+      <details>
+        <summary><strong>Rural Zone C</strong> — Communications intermittent</summary>
+        <p>Radio check-ins scheduled on the hour. Keep generators ventilated; monitor CO levels.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Outbreak News Network • This is a themed demo for GitHub Pages.
+    Add your own text, locations, and media.</p>
+  <p>Tip: add a <code>siren.mp3</code> to the same folder to enable the siren button.</p>
+</footer>
+
+<!-- Live region for assistive tech announcements -->
+<div class="sr-only" aria-live="assertive" id="ariaLive"></div>
+
+  </div>  <!-- Optional local siren audio (place siren.mp3 next to index.html) --><audio id="sfx" src="siren.mp3" preload="auto"></audio>
+
+  <script>
+    // Clock + datestamp
+    function fmt(n){return n.toString().padStart(2,'0')}
+    function tick(){
+      const now = new Date();
+      const t = `${now.getFullYear()}-${fmt(now.getMonth()+1)}-${fmt(now.getDate())} ${fmt(now.getHours())}:${fmt(now.getMinutes())}:${fmt(now.getSeconds())}`;
+      document.getElementById('clock').textContent = t + ' (local)';
+    }
+    tick(); setInterval(tick, 1000);
+    document.getElementById('datestamp').textContent = new Date().toLocaleString();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Breaking ticker
+    const headlines = [
+      'Officials: Reanimation confirmed in multiple districts',
+      'Hospitals: Treat bites immediately; avoid crowded ERs',
+      'Transit halted after dusk; curfews expanding citywide',
+      'Rumor control: Verify before sharing on social networks',
+      'Supply tip: Water, bandages, disinfectant, quiet tools'
+    ];
+    const track = document.getElementById('tickerTrack');
+    function renderTicker(){
+      const loop = [...headlines, ...headlines]; // seamless scroll
+      track.innerHTML = loop.map(h => `<div class="ticker-item">${h}</div>`).join('');
+    }
+    renderTicker();
+
+    // Live updates (persist to localStorage)
+    const updatesEl = document.getElementById('updates');
+    const STORAGE_KEY = 'onn_updates_v1';
+    function loadUpdates(){
+      try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch{ return []; }
+    }
+    function saveUpdates(items){ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+    function paintUpdates(){
+      const items = loadUpdates();
+      updatesEl.innerHTML = items.map(item => `
+        <div class="card" style="padding:0; border:1px solid rgba(255,255,255,.06)">
+          <div class="content">
+            <p style="margin:0 0 6px 0">${item.text}</p>
+            <p class="byline">${item.time}</p>
+          </div>
+        </div>`
+      ).join('');
+    }
+    paintUpdates();
+
+    // Add Update button
+    document.getElementById('btnAddUpdate').addEventListener('click', () => {
+      const text = prompt('Type a short update to post:');
+      if(!text) return;
+      const items = loadUpdates();
+      const entry = { text, time: new Date().toLocaleString() };
+      items.unshift(entry); // newest first
+      saveUpdates(items); paintUpdates();
+      announce('Live update posted');
+    });
+
+    // Threat level cycler
+    const tag = document.getElementById('threatTag');
+    const levels = [
+      {label:'GUARDED', cls:'lvl-green'},
+      {label:'ELEVATED', cls:'lvl-yellow'},
+      {label:'SEVERE', cls:'lvl-red'}
+    ];
+    let idx = 1; // start at ELEVATED
+    function setLevel(i){
+      idx = i % levels.length; const {label, cls} = levels[idx];
+      tag.textContent = label; tag.className = `pill ${cls}`;
+    }
+    document.getElementById('btnThreat').addEventListener('click', ()=>{ setLevel(idx+1); announce('Threat level changed'); });
+
+    // Optional siren
+    const sfx = document.getElementById('sfx');
+    document.getElementById('btnSiren').addEventListener('click', async () => {
+      try{ await sfx.play(); announce('Siren playing'); }catch(e){ alert('Place a siren.mp3 next to index.html to enable audio.'); }
+    });
+
+    // a11y announcement helper
+    function announce(msg){ const el = document.getElementById('ariaLive'); el.textContent=''; setTimeout(()=>{ el.textContent = msg; }, 10); }
+
+    // Service worker (optional offline cache for GH Pages)
+    if('serviceWorker' in navigator){
+      const code = `self.addEventListener('install', e=>{self.skipWaiting(); e.waitUntil(caches.open('onn-v1').then(c=>c.addAll(['./'])))}); self.addEventListener('fetch', e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))})`;
+      const blob = new Blob([code], {type:'text/javascript'});
+      const url = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(url);
+    }
+  </script></body>
+</html>
